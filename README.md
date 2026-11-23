@@ -182,8 +182,12 @@ and HTTPS redirect, HSTS and secure cookies turn on.
 | `REDIS_URL` | e.g. `redis://localhost:6379/0`; required with more than one worker, so throttle and lockout counts are shared |
 | `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS`, `DEFAULT_FROM_EMAIL` | SMTP for the guest-order claim links (dev prints mail to the console) |
 | `DJANGO_NUM_PROXIES` | number of reverse proxies in front of Django (throttling uses the real client IP); above 0 also trusts the proxy's `X-Forwarded-Proto` for HTTPS |
+| `DJANGO_CSRF_TRUSTED_ORIGINS` | comma-separated origins, e.g. `https://haat.vercel.app`, when the frontend proxies `/api` from another domain |
+| `POSTGRES_SSLMODE` | `require` for a remote database such as Supabase |
+| `REDIS_TLS_VERIFY` | `1` to verify a `rediss://` certificate; off by default because Heroku's are self-signed |
 
-Run `manage.py collectstatic` (into `backend/staticfiles/`) so the admin has its CSS, and run
+Run `manage.py collectstatic` (into `backend/staticfiles/`; the Docker image does this at build) so the
+admin has its CSS, which WhiteNoise serves, and run
 `manage.py clearsessions` daily (cron): every guest who fills a cart leaves a session row.
 
 Also:
