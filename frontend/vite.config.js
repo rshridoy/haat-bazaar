@@ -27,7 +27,8 @@ export default defineConfig(({ mode }) => {
   // Dev server settings from .env (see .env.example). '' prefix: read unprefixed vars, config side only.
   const env = loadEnv(mode, import.meta.dirname, '')
   return {
-    plugins: [react(), csp],
+    plugins: [react(), tailwindcss(), csp],
+    resolve: { alias: { '@': path.resolve(import.meta.dirname, 'src') } },
     server: {
       port: Number(env.DEV_PORT) || undefined,
       // Keep the browser's Host header: Django's CSRF check compares it with the Origin header.
